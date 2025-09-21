@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Freshers Day Invitation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pacifico&display=swap');
+
+  html, body {
+    margin: 0; padding: 0;
+    height: 100%;
+    font-family: 'Fredoka One', cursive;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* CENTERING AND BASIC */
+  .centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* LOGIN PAGE STYLES */
+  #loginPage {
+    flex-direction: column;
+    min-height: 100vh;
+    background: url('https://thumbs.dreamstime.com/b/party-people-dancing-abstract-background-193008116.jpg') no-repeat center center fixed;
+    background-size: cover;
+    padding: 50px 20px 60px;
+    text-align: center;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Add overlay to the login page background for better text visibility */
+  #loginPage::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(111, 41, 91, 0.75);
+    z-index: 0;
+    border-radius: 0;
+  }
+
+  #loginPage h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px #ff4a8d;
+    position: relative;
+    z-index: 2;
+  }
+
+  #loginForm {
+    max-width: 360px;
+    margin: 0 auto;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+  }
+
+  #loginForm label {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 7px;
+    display: block;
+    color: #f9c2d9;
+  }
+
+  #loginForm input {
+    width: 100%;
+    padding: 15px 14px;
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+  }
+
+  #loginForm input:focus {
+    box-shadow: 0 0 20px #ffc0cd;
+  }
+
+  #rockButton {
+    background: #ff4a8d;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    padding: 18px 0;
+    width: 100%;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 35px #ff4a8d;
+    transition: background-color 0.3s ease;
+  }
+
+  #rockButton:hover {
+    background: #bf3065;
+  }
+
+  /* LOGIN PAGE QR CODE CONTAINER */
+  #qrCodeContainer {
+    margin: 50px auto 0;
+    width: 180px;
+    height: 180px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow:
+      0 0 25px #ff4a8d,
+      inset 0 0 12px #ff4a8d;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* INVITATION PAGE */
+  #invitationPage {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 2vw 70px;
+    box-sizing: border-box;
+    position: relative;
+    background: radial-gradient(circle at center, #130525, #440066);
+    overflow-x: hidden;
+    font-family: 'Fredoka One', cursive;
+  }
+
+  /* Glowing border animation */
+  #invitationPage::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    border: 8px solid #ff4a8d;
+    border-radius: 30px;
+    box-shadow:
+      0 0 35px #ff4a8d,
+      0 0 50px #ff4a8d,
+      0 0 80px #ff4a8d;
+    animation: glowBorder 3.5s ease-in-out infinite alternate;
+    z-index: 1000;
+  }
+
+  @keyframes glowBorder {
+    from { box-shadow:
+      0 0 10px #ff5f9e,
+      0 0 20px #ff5f9e,
+      0 0 30px #ff5f9e;
+    }
+    to { box-shadow:
+      0 0 40px #ff5f9e,
+      0 0 70px #ff5f9e,
+      0 0 100px #ff5f9e;
+    }
+  }
+
+  /* INVITATION CONTENT */
+  #invitationContent {
+    max-width: 760px;
+    margin: 0 auto;
+    background: rgba(30, 0, 70, 0.9);
+    border-radius: 30px;
+    padding: 60px 50px 70px;
+    box-shadow: 0 0 65px #ff4a8d;
+    position: relative;
+    z-index: 1100;
+    color: #ffe6f2;
+  }
+
+  #invitationContent h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 4rem;
+    margin-bottom: 15px;
+    text-shadow:
+      0 0 30px #ff5f9e,
+      0 0 45px #f83370;
+    text-align: center;
+    user-select: none;
+  }
+
+  #invitationContent p {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  #userName, #userRoll {
+    color: #ffb6c1;
+    font-weight: 700;
+    font-size: 2.8rem;
+  }
+
+  .event-details {
+    font-style: italic;
+    color: #e7a2c1;
+    font-size: 1.4rem;
+  }
+
+  /* Invitation photo styled */
+  #invitationPhoto {
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 28px;
+    margin: 20px auto 40px auto;
+    display: block;
+    box-shadow:
+      0 0 30px 12px #ff4a8daa,
+      inset 0 0 20px 5px #ff9ccdcc;
+  }
+
+  /* INVITATION QR */
+  #qrCodeInvitation {
+    margin: 30px auto 0;
+    background: white;
+    width: 190px !important;
+    height: 190px !important;
+    border-radius: 20px;
+    box-shadow:
+      0 0 38px #ff4a8d,
+      inset 0 0 20px #ff4a8d;
+  }
+
+  /* FOOTER QUOTE */
+  #footerQuote {
+    margin-top: 45px;
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: #f9b3d4cc;
+    text-align: center;
+    user-select: none;
+  }
+
+  /* Balloon background overlay */
+  #balloonBg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 100;
+    background: url('https://i.imgur.com/PrjEcT7.png') repeat;
+    background-size: 150px 150px;
+    opacity: 0.25;
+    animation: moveBalloons 60s linear infinite;
+  }
+
+  @keyframes moveBalloons {
+    0% { background-position: 0 0; }
+    100% { background-position: 1500px 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #invitationContent {
+      padding: 40px 25px 50px;
+    }
+    #invitationContent h2 {
+      font-size: 3rem;
+    }
+    #userName, #userRoll {
+      font-size: 2.2rem;
+    }
+    #invitationContent p {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Balloon Background for Invitation -->
+<div id="balloonBg" aria-hidden="true"></div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="centered" style="flex-direction: column;">
+  <h1>Freshers Day Login</h1>
+  <form id="loginForm" autocomplete="off" style="width: 100%; max-width: 380px;">
+    <label for="nameInput">Enter Your Name</label>
+    <input id="nameInput" type="text" placeholder="Your Name" required />
+    <label for="rollInput">Enter Your Roll Number</label>
+    <input id="rollInput" type="text" placeholder="Your Roll Number" required />
+    <button type="submit" id="rockButton">Let's Rock It</button>
+  </form>
+  <div id="qrCodeContainer" title="Scan default invitation QR code"></div>
+</div>
+
+<!-- INVITATION PAGE -->
+<div id="invitationPage" aria-live="polite" aria-label="Freshers day Invitation">
+  <div id="invitationContent" role="main" aria-label="Freshers day invitation content">
+    <h2>Welcome, <span id="userName">Guest</span>!</h2>
+    <p>Your Roll Number: <span id="userRoll">0000</span></p>
+    <p class="event-details">
+      You are cordially invited to the <strong>Freshers Day Celebration 2025</strong>.<br />
+      Join us to celebrate a night of fun, music, dance, and new friendships!
+    </p>
+
+    <p>
+      <strong>Date:</strong> October 5th, 2025<br />
+      <strong>Time:</strong> 6:00 PM - 11:00 PM<br />
+      <strong>Venue:</strong> College Auditorium, Main Campus
+    </p>
+
+    <p>
+      Dress to impress and be ready for an unforgettable evening filled with great memories.
+      Make new friends, enjoy live performances, and participate in exciting activities!
+    </p>
+
+    <!-- QR code for personalized invitation URL -->
+    <div id="qrCodeInvitation" title="Your personalized invitation QR code"></div>
+
+    <p id="footerQuote">"Celebrate life, celebrate beginnings. Welcome to the family!"</p>
+  </div>
+</div>
+
+<!-- QRCode.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const loginPage = document.getElementById('loginPage');
+  const invitationPage = document.getElementById('invitationPage');
+  const qrCodeContainer = document.getElementById('qrCodeContainer');
+  const qrCodeInvitationContainer = document.getElementById('qrCodeInvitation');
+  const userNameSpan = document.getElementById('userName');
+  const userRollSpan = document.getElementById('userRoll');
+  const loginForm = document.getElementById('loginForm');
+
+  let qrCodeLogin, qrCodeInvitation;
+
+  // Generate login QR with a default invitation URL for Guest
+  function generateLoginQR() {
+    const baseUrl = new URL(window.location.href);
+    baseUrl.hash = `invitation?name=Guest&roll=0000`;
+    const urlText = baseUrl.toString();
+
+    if (qrCodeLogin) qrCodeLogin.clear();
+    qrCodeLogin = new QRCode(qrCodeContainer, {
+      text: urlText,
+      width: 180,
+      height: 180,
+      colorDark: "#130525",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+
+  generateLoginQR();
+
+  function showInvitation(name, roll) {
+    loginPage.style.display = 'none';
+    invitationPage.style.display = 'block';
+
+    userNameSpan.textContent = name;
+    userRollSpan.textContent = roll;
+
+    // Generate personalized invitation URL with hash params
+    const baseUrl = new URL(window.location.href);
+    baseUrl.hash = `invitation?name=${encodeURIComponent(name)}&roll=${encodeURIComponent(roll)}`;
+    const personalizedUrl = baseUrl.toString();
+
+    if(qrCodeInvitation) qrCodeInvitation.clear();
+    qrCodeInvitation = new QRCode(qrCodeInvitationContainer, {
+      text: personalizedUrl,
+      width: 180,
+      height: 180,
+      colorDark: "#130525",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // Update URL bar so user can copy/share or scan with another device
+    window.history.replaceState({}, '', personalizedUrl);
+  }
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('nameInput').value.trim();
+    const roll = document.getElementById('rollInput').value.trim();
+    if(name && roll) {
+      showInvitation(name, roll);
+    }
+  });
+
+  // Load invitation page directly if hash contains params
+  window.addEventListener('load', () => {
+    const hash = window.location.hash;
+    if(hash.startsWith('#invitation')) {
+      const paramStr = hash.slice('#invitation?'.length);
+      const urlParams = new URLSearchParams(paramStr);
+      const nameParam = urlParams.get('name');
+      const rollParam = urlParams.get('roll');
+      if(nameParam && rollParam) {
+        showInvitation(nameParam, rollParam);
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
